@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Program Feedback Survey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .form-body {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 20px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+        }
+
+        .question {
+            margin-bottom: 35px;
+        }
+
+        .question-label {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .required {
+            color: #d13438;
+            margin-left: 4px;
+        }
+
+        .instructions {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 12px 15px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .rating-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .rating-label {
+            font-size: 13px;
+            color: #666;
+            min-width: 60px;
+        }
+
+        .rating-options {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .rating-option {
+            position: relative;
+        }
+
+        .rating-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .rating-option label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #666;
+            background: white;
+        }
+
+        .rating-option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .rating-option label:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .yes-no-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .yes-no-option {
+            position: relative;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .yes-no-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .yes-no-option label {
+            display: block;
+            padding: 15px 25px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+            background: white;
+        }
+
+        .yes-no-option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .yes-no-option label:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 15px;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .conditional-field {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .conditional-field label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .submit-container {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 60px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .form-body {
+                padding: 25px;
+            }
+
+            .form-header {
+                padding: 35px 25px;
+            }
+
+            .form-header h1 {
+                font-size: 24px;
+            }
+
+            .rating-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .rating-options {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .rating-option label {
+                width: 45px;
+                height: 45px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>Training Program Feedback Survey</h1>
+            <p>Your feedback helps us improve our training programs</p>
+        </div>
+
+        <form class="form-body" id="feedbackForm">
+            <!-- Section 1 -->
+            <div class="section">
+                <div class="section-header">Section 1: Overall Program Evaluation</div>
+                
+                <div class="instructions">
+                    Please rate the following aspects (1 = Poor, 5 = Excellent)
+                </div>
+
+                <div class="question">
+                    <label class="question-label">1. Overall training quality <span class="required">*</span></label>
+                    <div class="rating-container">
+                        <span class="rating-label">Poor</span>
+                        <div class="rating-options">
+                            <div class="rating-option">
+                                <input type="radio" name="q1" id="q1-1" value="1" required>
+                                <label for="q1-1">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q1" id="q1-2" value="2">
+                                <label for="q1-2">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q1" id="q1-3" value="3">
+                                <label for="q1-3">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q1" id="q1-4" value="4">
+                                <label for="q1-4">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q1" id="q1-5" value="5">
+                                <label for="q1-5">5</label>
+                            </div>
+                        </div>
+                        <span class="rating-label">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">2. Relevance to your job role <span class="required">*</span></label>
+                    <div class="rating-container">
+                        <span class="rating-label">Poor</span>
+                        <div class="rating-options">
+                            <div class="rating-option">
+                                <input type="radio" name="q2" id="q2-1" value="1" required>
+                                <label for="q2-1">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q2" id="q2-2" value="2">
+                                <label for="q2-2">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q2" id="q2-3" value="3">
+                                <label for="q2-3">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q2" id="q2-4" value="4">
+                                <label for="q2-4">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q2" id="q2-5" value="5">
+                                <label for="q2-5">5</label>
+                            </div>
+                        </div>
+                        <span class="rating-label">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">3. Achievement of stated learning objectives <span class="required">*</span></label>
+                    <div class="rating-container">
+                        <span class="rating-label">Poor</span>
+                        <div class="rating-options">
+                            <div class="rating-option">
+                                <input type="radio" name="q3" id="q3-1" value="1" required>
+                                <label for="q3-1">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q3" id="q3-2" value="2">
+                                <label for="q3-2">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q3" id="q3-3" value="3">
+                                <label for="q3-3">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q3" id="q3-4" value="4">
+                                <label for="q3-4">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q3" id="q3-5" value="5">
+                                <label for="q3-5">5</label>
+                            </div>
+                        </div>
+                        <span class="rating-label">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">4. Training materials quality <span class="required">*</span></label>
+                    <div class="rating-container">
+                        <span class="rating-label">Poor</span>
+                        <div class="rating-options">
+                            <div class="rating-option">
+                                <input type="radio" name="q4" id="q4-1" value="1" required>
+                                <label for="q4-1">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q4" id="q4-2" value="2">
+                                <label for="q4-2">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q4" id="q4-3" value="3">
+                                <label for="q4-3">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q4" id="q4-4" value="4">
+                                <label for="q4-4">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q4" id="q4-5" value="5">
+                                <label for="q4-5">5</label>
+                            </div>
+                        </div>
+                        <span class="rating-label">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">5. Training duration and pacing <span class="required">*</span></label>
+                    <div class="rating-container">
+                        <span class="rating-label">Poor</span>
+                        <div class="rating-options">
+                            <div class="rating-option">
+                                <input type="radio" name="q5" id="q5-1" value="1" required>
+                                <label for="q5-1">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q5" id="q5-2" value="2">
+                                <label for="q5-2">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q5" id="q5-3" value="3">
+                                <label for="q5-3">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q5" id="q5-4" value="4">
+                                <label for="q5-4">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q5" id="q5-5" value="5">
+                                <label for="q5-5">5</label>
+                            </div>
+                        </div>
+                        <span class="rating-label">Excellent</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="section">
+                <div class="section-header">Section 2: Instructor Evaluation</div>
+
+                <div class="question">
+                    <label class="question-label">6. Instructor's knowledge of subject matter <span class="required">*</span></label>
+                    <div class="rating-container">
+                        <span class="rating-label">Poor</span>
+                        <div class="rating-options">
+                            <div class="rating-option">
+                                <input type="radio" name="q6" id="q6-1" value="1" required>
+                                <label for="q6-1">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q6" id="q6-2" value="2">
+                                <label for="q6-2">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q6" id="q6-3" value="3">
+                                <label for="q6-3">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q6" id="q6-4" value="4">
+                                <label for="q6-4">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q6" id="q6-5" value="5">
+                                <label for="q6-5">5</label>
+                            </div>
+                        </div>
+                        <span class="rating-label">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">7. Instructor's communication effectiveness <span class="required">*</span></label>
+                    <div class="rating-container">
+                        <span class="rating-label">Poor</span>
+                        <div class="rating-options">
+                            <div class="rating-option">
+                                <input type="radio" name="q7" id="q7-1" value="1" required>
+                                <label for="q7-1">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q7" id="q7-2" value="2">
+                                <label for="q7-2">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q7" id="q7-3" value="3">
+                                <label for="q7-3">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q7" id="q7-4" value="4">
+                                <label for="q7-4">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q7" id="q7-5" value="5">
+                                <label for="q7-5">5</label>
+                            </div>
+                        </div>
+                        <span class="rating-label">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">8. Instructor's responsiveness to questions <span class="required">*</span></label>
+                    <div class="rating-container">
+                        <span class="rating-label">Poor</span>
+                        <div class="rating-options">
+                            <div class="rating-option">
+                                <input type="radio" name="q8" id="q8-1" value="1" required>
+                                <label for="q8-1">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q8" id="q8-2" value="2">
+                                <label for="q8-2">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q8" id="q8-3" value="3">
+                                <label for="q8-3">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q8" id="q8-4" value="4">
+                                <label for="q8-4">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q8" id="q8-5" value="5">
+                                <label for="q8-5">5</label>
+                            </div>
+                        </div>
+                        <span class="rating-label">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">9. Instructor's ability to engage participants <span class="required">*</span></label>
+                    <div class="rating-container">
+                        <span class="rating-label">Poor</span>
+                        <div class="rating-options">
+                            <div class="rating-option">
+                                <input type="radio" name="q9" id="q9-1" value="1" required>
+                                <label for="q9-1">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q9" id="q9-2" value="2">
+                                <label for="q9-2">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q9" id="q9-3" value="3">
+                                <label for="q9-3">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q9" id="q9-4" value="4">
+                                <label for="q9-4">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q9" id="q9-5" value="5">
+                                <label for="q9-5">5</label>
+                            </div>
+                        </div>
+                        <span class="rating-label">Excellent</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="section">
+                <div class="section-header">Section 3: Content & Delivery</div>
+
+                <div class="question">
+                    <label class="question-label">10. Were the training objectives clearly communicated? <span class="required">*</span></label>
+                    <div class="yes-no-container">
+                        <div class="yes-no-option">
+                            <input type="radio" name="q10" id="q10-yes" value="yes" required>
+                            <label for="q10-yes">Yes</label>
+                        </div>
+                        <div class="yes-no-option">
+                            <input type="radio" name="q10" id="q10-no" value="no">
+                            <label for="q10-no">No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">11. Was the content well-organized and easy to follow? <span class="required">*</span></label>
+                    <div class="yes-no-container">
+                        <div class="yes-no-option">
+                            <input type="radio" name="q11" id="q11-yes" value="yes" required>
+                            <label for="q11-yes">Yes</label>
+                        </div>
+                        <div class="yes-no-option">
+                            <input type="radio" name="q11" id="q11-no" value="no">
+                            <label for="q11-no">No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">12. Did the training include sufficient practical exercises? <span class="required">*</span></label>
+                    <div class="yes-no-container">
+                        <div class="yes-no-option">
+                            <input type="radio" name="q12" id="q12-yes" value="yes" required>
+                            <label for="q12-yes">Yes</label>
+                        </div>
+                        <div class="yes-no-option">
+                            <input type="radio" name="q12" id="q12-no" value="no">
+                            <label for="q12-no">No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">13. What was the most valuable part of the training? <span class="required">*</span></label>
+                    <textarea name="q13" placeholder="Please share what you found most valuable..." required></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">14. What aspects of the training could be improved? <span class="required">*</span></label>
+                    <textarea name="q14" placeholder="Please share your suggestions for improvement..." required></textarea>
+                </div>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="section">
+                <div class="section-header">Section 4: Facilities & Logistics</div>
+
+                <div class="question">
+                    <label class="question-label">15. Training venue/platform suitability <span class="required">*</span></label>
+                    <div class="rating-container">
+                        <span class="rating-label">Poor</span>
+                        <div class="rating-options">
+                            <div class="rating-option">
+                                <input type="radio" name="q15" id="q15-1" value="1" required>
+                                <label for="q15-1">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q15" id="q15-2" value="2">
+                                <label for="q15-2">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q15" id="q15-3" value="3">
+                                <label for="q15-3">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q15" id="q15-4" value="4">
+                                <label for="q15-4">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q15" id="q15-5" value="5">
+                                <label for="q15-5">5</label>
+                            </div>
+                        </div>
+                        <span class="rating-label">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">16. Technical support quality (if virtual) <span class="required">*</span></label>
+                    <div class="rating-container">
+                        <span class="rating-label">Poor</span>
+                        <div class="rating-options">
+                            <div class="rating-option">
+                                <input type="radio" name="q16" id="q16-1" value="1" required>
+                                <label for="q16-1">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q16" id="q16-2" value="2">
+                                <label for="q16-2">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q16" id="q16-3" value="3">
+                                <label for="q16-3">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q16" id="q16-4" value="4">
+                                <label for="q16-4">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q16" id="q16-5" value="5">
+                                <label for="q16-5">5</label>
+                            </div>
+                        </div>
+                        <span class="rating-label">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">17. Registration and communication process <span class="required">*</span></label>
+                    <div class="rating-container">
+                        <span class="rating-label">Poor</span>
+                        <div class="rating-options">
+                            <div class="rating-option">
+                                <input type="radio" name="q17" id="q17-1" value="1" required>
+                                <label for="q17-1">1</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q17" id="q17-2" value="2">
+                                <label for="q17-2">2</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q17" id="q17-3" value="3">
+                                <label for="q17-3">3</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q17" id="q17-4" value="4">
+                                <label for="q17-4">4</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" name="q17" id="q17-5" value="5">
+                                <label for="q17-5">5</label>
+                            </div>
+                        </div>
+                        <span class="rating-label">Excellent</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5 -->
+            <div class="section">
+                <div class="section-header">Section 5: Recommendations</div>
+
+                <div class="question">
+                    <label class="question-label">18. Would you recommend this training to colleagues? <span class="required">*</span></label>
+                    <div class="yes-no
